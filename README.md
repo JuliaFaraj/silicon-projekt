@@ -21,7 +21,7 @@ Fokus har varit att träna på struktur i HTML, layout med CSS (flexbox och grid
 - **Flexbox** används i header, hero och vissa kort för att få horisontell centrering och jämna avstånd.  
 - **CSS Grid** används i features och testimonials för tydlig struktur.  
 - **Egen check-ikon** skapad med `::before` i checklistor istället för att använda bild.  
-- **Responsivitet** testad med media queries (t.ex. testimonials går från två kolumner till en).  
+    
 
 # Struktur
 - Alla bilder och ikoner ligger i mappen img/.  
