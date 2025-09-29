@@ -12,6 +12,31 @@ body {
 body {
   font-family: "Open Sans", sans-serif;
 }
+/* === Layout: gemensam container + content-linje === */
+:root {
+  --container-max: 1200px; 
+  --container-pad: 24px;   
+  --content-max: 960px;    
+}
+
+.container {
+  max-width: var(--container-max);
+  width: 100%;
+  margin-inline: auto;                  /* centrerar sektionen */
+  padding-inline: var(--container-pad); /* samma vänster/högerkant överallt */
+}
+
+.content {
+  max-width: var(--content-max);
+  width: 100%;
+  margin-inline: auto;                  /* centrerar innehållet i sektionen */
+}
+
+
+
+/* Vertikal spacing bor på sektionen, inte på container/content */
+section { padding-block: 80px; }
+
 
 
 /* ------------------ NAVIGATION ------------------ */
@@ -88,24 +113,22 @@ body {
 
 
 /* ------------------ HERO SECTION ------------------ */
-.hero-section {
+.hero-section { 
   background: radial-gradient(
     circle at 85% 50%,
     rgba(99, 102, 241, 0.1) 0%,
     rgba(218, 70, 239, 0.05) 42%,
     rgba(255, 255, 255, 0.07) 83%
   );
+  padding: 100px 0; 
 }
 
-/* Hero delas i två kolumner: text till vänster, bild till höger */
+
 .hero {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   text-align: left;
-  padding: 100px 35px;
-  max-width: 1200px;
-  margin: 0 auto;
   gap: 2rem;
 }
 
@@ -150,35 +173,27 @@ body {
 
 .brands {
   text-align: center;
-  margin-top: -20px;
+  margin-top: 20px;
 }
 
 
-/* ------------------ FEATURES SECTION ------------------ */
-.features-section {
-  padding: 60px 20px;
-  background: #fff;
-}
+/* ------------------  App FEATURES SECTION ------------------ */
+.features-section { padding: 60px 0; }
 
 .features-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 60px;
-  max-width: 1200px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.2fr);
+  column-gap: 96px;
+  row-gap: 60px;
+  align-items: start;   /* eller center om du vill jämna överkanter */
 }
 
-.features-left {
-  flex: 1;
-  min-width: 300px;
-  display: flex;
-  justify-content: center;
-}
 
-.features-img {
-  max-width: 100%;
-  height: auto;
+.features-left { 
+  flex: 1; 
+  min-width: 300px; 
+  display: flex; 
+  justify-content: center; 
 }
 
 .features-right {
@@ -190,56 +205,41 @@ body {
   text-align: left;
 }
 
-.features-title {
-  text-align: center;
-  margin-bottom: 40px;
-  font-size: 2rem;
-  color: #0B0F19;
-}
-
-.features-lead {
-  margin: 0 0 20px 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #565973;
-  max-width: 700px;
-}
-
-/* Grid med 2 kolumner, varje ruta = ikon + text */
+/* Din grid för korten i just denna sektion */
 .features-grid--about {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px 30px;
 }
 
-/* Featurekort får lite rundade hörn + padding så det ser "kort-aktigt" ut */
+
+
 .feature-item {
-  background: #fff;
-  border-radius: 12px;
-  padding: 10px;
-  display: flex;
-  gap: 16px;
-  text-align: left;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 40px 1fr; /* ikon-kolumn | text-kolumn */
+  column-gap: 20px;                /* öka vid behov: 20–24px */
+  align-items: start;
 }
+
 
 .feature-icon {
   width: 40px;
   height: 40px;
-  flex-shrink: 0;
 }
 
 .feature-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  min-width: 5px; /* viktigt: tillåt texten att bredda sig och radbryta snyggt */
 }
 
-.feature-text h2 {
+
+.feature-text h3 {
+.feature-text h3 {
   margin: 0 0 6px 0;
   font-weight: 600;
   color: #0B0F19;
-  font-size: 18px;
+  font-size: 18px; 
+}
+
 }
 
 .feature-text p {
@@ -251,54 +251,58 @@ body {
 
 
 /* ------------------ SLIDE SECTION ------------------ */
+
+/* Grupp som krymper till telefonradens bredd och håller vänsterkanten */
 .slide {
-  background: #F3F6FF;
+  background-color: #F3F6FF;
+  padding: 64px 0 80px; /* behåll din vertikala spacing här */
+}
+.slide-group {
+  display: grid;
+  justify-items: start;   /* barn vänster som standard */
+  width: max-content;     /* krymp till innehållet (telefonraden) */
+  max-width: 100%;        /* men aldrig bredare än content-bredden */
 }
 
-.slide .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
+/* Centrera rubrik och caption inom gruppens egen bredd (= telefonradens bredd) */
+.slide-group .HDIW { 
+  justify-self: center; 
+  margin-bottom: 24px; 
 }
-
-.HDIW {
-  display: flex;
-  text-align: center;
-  justify-content: center;
-  margin-bottom: 24px;
+.slide-group .HDIW h2 { 
+  margin: 0; 
+  text-align: center; 
 }
 
 .Iphone-icons {
   display: flex;
-  justify-content: center;
-  gap: 24px;
+  justify-content: flex-start;  /* viktig: vänsterstart låser vänsterkanten */
+  align-items: flex-end;
+  gap: 72px;                    /* ditt luftigare avstånd */
 }
 
-.img-caption {
+.slide-group .img-caption {
+  justify-self: center;         /* centrera blocket mot telefonerna */
   text-align: center;
-  max-width: 600px;
-  margin: 20px auto 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #0a0c17;
+  margin-top: 24px;
+  max-width: 640px;             /* läsbar radlängd */
+  width: 100%;                  /* fyll gruppens bredd */
 }
+
+
+
 
 
 /* ------------------ APP FEATURES ------------------ */
-/* Separat grid så det inte krockar med den andra features-griden */
-.app-features {
-  padding: 80px 24px;
-  background: #fff;
-}
+.app-features { padding: 80px 0; }
 
 .features-grid--app {
-  max-width: 1200px;
-  margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 80px;
   align-items: start;
 }
+
 
 .feature-text h2,
 .feature-text2 h2 {
@@ -379,10 +383,9 @@ body {
 
 
 /* ------------------ TESTIMONIALS ------------------ */
-/* Grid med 2 kolumner, varje ruta = ikon + text */
 .testimonials {
   background: #F3F6FF;
-  padding: 80px 0;
+ 
 }
 
 .testimonials .container {
@@ -491,7 +494,6 @@ body {
 
 
 /* ------------------ FAQ (ACCORDION) ------------------ */
-/* FAQ kör på details/summary, smidigt för att slippa JS */
 .faqs {
   background: #fff;
   padding: 80px 0;
@@ -500,7 +502,6 @@ body {
 .faqs .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
 }
 
 .faqs-grid {
