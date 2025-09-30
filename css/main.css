@@ -1,5 +1,5 @@
-/* -------- GLOBAL -------- */
-/* Tar bort standardmarginaler + box-sizing = enklare beräkningar */* {
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+* {
   box-sizing: border-box;
 }
 
@@ -8,266 +8,226 @@ body {
   margin: 0;
   padding: 0;
 }
+:root {
+  --primary-color: #6366F1; 
+
+  --color-body-text: #565973;
+  --color-body-bg: #fff;
+  --color-heading-text: #0B0F19;
+
+  --color-button-text:#ffffff;
+  --color-button-bg: var(--primary-color);
+  --color-button-bg-hover: #4F46E5;
+
+  --container-max: 1320px; 
+  --container-pad: 16px;   
+  --content-max: 1320px;    
+}
 
 body {
-  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  font-family: "Manrope", sans-serif;
+  line-height: 1.5;
+  color: var(--color-body-text);
+  background-color: var(--color-body-bg);
+;
 }
-/* === Layout: gemensam container + content-linje === */
-:root {
-  --container-max: 1200px; 
-  --container-pad: 24px;   
-  --content-max: 960px;    
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  color: var(--color-heading-text);
+  line-height: 1.25;
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+
 }
+
+button, .btn{
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--color-button-text);
+  background-color: var(--color-button-bg);
+  padding: 10px 20px; 
+  border-radius: 4px;
+  text-decoration: none;
+
+  &:hover {
+    background-color: #4F46E5; 
+  }
+}
+
 
 .container {
-  max-width: var(--container-max);
-  width: 100%;
-  margin-inline: auto;                  /* centrerar sektionen */
-  padding-inline: var(--container-pad); /* samma vänster/högerkant överallt */
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
-.content {
-  max-width: var(--content-max);
-  width: 100%;
-  margin-inline: auto;                  /* centrerar innehållet i sektionen */
+.header-area{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 1rem 0;
 }
 
-
-
-/* Vertikal spacing bor på sektionen, inte på container/content */
-section { padding-block: 80px; }
-
-
-
-/* ------------------ NAVIGATION ------------------ */
-.site-header {
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
+.actions{
+  display:flex;            
+  align-items:center;
+  gap:16px;
+  
 }
 
-/* Flex här så att loggan ligger till vänster och knapparna till höger */
-.nav.container {
-  height: 8dvh;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
+.actions .link,
+.actions .btn{
+  display:inline-flex;     
+  align-items:center;
   text-decoration: none;
-  gap: 0.5rem;
-}
 
-.nav-logo img {
-  height: auto;
-  width: 32px;
-  display: block;
-}
-
-.text-logo {
-  font-size: 24px;
-  font-weight: 700;
-  color: #0B0F19;
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.link {
-  text-decoration: none;
-  color: #565973;
-  font-size: 12px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.bi {
-  font-size: 24px;
-  line-height: 1;
-  margin-left: 8px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 16px;
-  border: 1px solid #6366F1;
-  background: #6366F1;
-  color: #fff;
-  border-radius: 4px;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 1.2;
-  cursor: pointer;
-  text-decoration: none;
 }
 
 
-/* ------------------ HERO SECTION ------------------ */
-.hero-section { 
-  background: radial-gradient(
-    circle at 85% 50%,
-    rgba(99, 102, 241, 0.1) 0%,
-    rgba(218, 70, 239, 0.05) 42%,
-    rgba(255, 255, 255, 0.07) 83%
+
+/* ------------------  hero sektion  ------------------ */
+
+.hero{
+  background: #FFFFFF;
+  background: linear-gradient(
+    178deg,
+    rgba(255,255,255,0.07) 0%,
+    rgba(218,70,239,0.05) 42%,
+    rgba(99,102,241,0.07) 83%
   );
-  padding: 100px 0; 
+  padding: 5rem 0 0; /* topp/sidor/botten */
 }
 
-
-.hero {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  text-align: left;
-  gap: 2rem;
-}
-
-.hero-left {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.hero-right {
-  flex: 1;
-  display: flex;
-  justify-content: center;
+.hero-area{
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 3rem;
   align-items: center;
+  
 }
 
-.store-icons {
-  display: flex;
-  gap: 1rem;
-  margin-top: 20px;
+.hero-content{
+  min-width: 0; 
+  margin-top: 2rem;
+  padding:2rem
 }
 
-.heading-1 {
-  font-size: 32px;
-  font-weight: 700;
-  color: #0B0F19;
-  margin: 5px;
-}
+.hero-image{ min-width: 0; }
 
-.h-undertext {
-  font-size: 18px;
-  color: #565973;
-  margin-top: 10px;
-  max-width: 500px;
-}
-
-.iphone2-icon {
+.hero-image img{
   max-width: 100%;
-  height: auto;
+  
+}
+.hero-title{
+  font-size: 56px;
+  font-weight: 800;
+}
+.hero-ingress{
+  font-size: 18px;
+  font-weight: 400;
+ 
 }
 
-.brands {
-  text-align: center;
-  margin-top: 20px;
+
+.brands{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2rem;
 }
 
+/* mer vertikal luft i sektionen */
+.features-section {
+  padding-block: clamp(56px, 8vw, 96px);
+}
 
-/* ------------------  App FEATURES SECTION ------------------ */
-.features-section { padding: 60px 0; }
-
+/* GÖR WRAPPERN TILL GRID och öka kolumngapet rejält */
 .features-wrapper {
   display: grid;
-  grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.2fr);
-  column-gap: 96px;
-  row-gap: 60px;
-  align-items: start;   /* eller center om du vill jämna överkanter */
-}
-
-
-.features-left { 
-  flex: 1; 
-  min-width: 300px; 
-  display: flex; 
-  justify-content: center; 
-}
-
-.features-right {
-  flex: 2;
-  min-width: 300px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-}
-
-/* Din grid för korten i just denna sektion */
-.features-grid--about {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px 30px;
-}
-
-
-
-.feature-item {
-  display: grid;
-  grid-template-columns: 40px 1fr; /* ikon-kolumn | text-kolumn */
-  column-gap: 20px;                /* öka vid behov: 20–24px */
+  grid-template-columns: minmax(320px, 480px) minmax(540px, 1fr); /* vänster | höger */
+  column-gap: clamp(48px, 8vw, 160px);  /* LUFT mellan iPhone och text/kort */
+  row-gap: 40px;
   align-items: start;
 }
 
+.features-left,
+.features-right { min-width: 0; }
 
-.feature-icon {
-  width: 40px;
-  height: 40px;
+/* rubrik + ingress med mer luft och läsbar radlängd */
+.features-title {
+  font-weight: 800;
+  font-size: 40px;
+  margin-bottom: 1rem;
 }
 
-.feature-text {
-  min-width: 5px; /* viktigt: tillåt texten att bredda sig och radbryta snyggt */
+.features-lead {
+  max-width: 64ch;              /* skön radlängd */
+  margin: 0 0 32px 0;           /* mer luft före griden */
+  line-height: 1.7;
 }
 
-
-.feature-text h3 {
-.feature-text h3 {
-  margin: 0 0 6px 0;
-  font-weight: 600;
-  color: #0B0F19;
-  font-size: 18px; 
+.features-grid--about {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  column-gap: clamp(28px, 4vw, 48px);   
+  row-gap: clamp(18px, 3vw, 28px);    
 }
 
+/* kortens ikon+text – ge texten fler pixlar och större mellanrum från ikon */
+.feature-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;      /* ikon | text */
+  column-gap: 50px;                     /* öka vid behov 24px */
+  align-items: start;
 }
 
-.feature-text p {
-  margin: 0;
-  font-size: 14px;
-  color: #565973;
-  line-height: 1.5;
+.feature-icon { 
+  width: 60px; 
+  height: 60px; 
+  display:block;
+ }
+.feature-text { 
+  font-size: 16px;
+}
+.feature-text h3 { 
+  margin: 0 0 6px 0; 
+  font-size: 18px;
+ }
+.feature-text p  { 
+  margin: 0; 
+  line-height: 1.65;
+ }
+
+/* ------------------ SLIDE (IPHONE) ------------------ */
+
+/* Låt slide använda samma container som alla andra */
+.slide .container {
+  max-width: var(--container-max);
+  padding-inline: var(--container-pad);
 }
 
-
-/* ------------------ SLIDE SECTION ------------------ */
-
-/* Grupp som krymper till telefonradens bredd och håller vänsterkanten */
 .slide {
   background-color: #F3F6FF;
-  padding: 64px 0 80px; /* behåll din vertikala spacing här */
 }
 .slide-group {
   display: grid;
-  justify-items: start;   /* barn vänster som standard */
-  width: max-content;     /* krymp till innehållet (telefonraden) */
-  max-width: 100%;        /* men aldrig bredare än content-bredden */
 }
 
-/* Centrera rubrik och caption inom gruppens egen bredd (= telefonradens bredd) */
 .slide-group .HDIW { 
   justify-self: center; 
-  margin-bottom: 24px; 
+  margin-bottom: 35px; 
+  margin-top: 40px;
+  font-size: 40px;
+  font-weight: 700;
 }
 .slide-group .HDIW h2 { 
   margin: 0; 
@@ -276,17 +236,16 @@ section { padding-block: 80px; }
 
 .Iphone-icons {
   display: flex;
-  justify-content: flex-start;  /* viktig: vänsterstart låser vänsterkanten */
-  align-items: flex-end;
+  justify-content: center;  
   gap: 72px;                    /* ditt luftigare avstånd */
 }
 
 .slide-group .img-caption {
   justify-self: center;         /* centrera blocket mot telefonerna */
   text-align: center;
-  margin-top: 24px;
+  margin-top: 40px;
+  margin-bottom: 20px;
   max-width: 640px;             /* läsbar radlängd */
-  width: 100%;                  /* fyll gruppens bredd */
 }
 
 
@@ -306,12 +265,18 @@ section { padding-block: 80px; }
 
 .feature-text h2,
 .feature-text2 h2 {
-  font-size: 28px;
-  font-weight: 700;
-  margin: 0 0 24px 0;
-  color: #0B0F19;
+  font-size: 32px;
+  font-weight: 800;
+  max-width: 416px;
+  max-height: 84px;
+  margin-bottom: 20px;
+  display: block;
 }
-
+.feature-text2 .btn {
+  display: inline-block;
+  width: auto;                    /* neutralisera ev. width:100% */
+  margin-top: 12px;               /* lite luft under listan */
+}
 
 /* ------------------ CHECKLIST ------------------ */
 /* Sätter in ✔ framför listan via ::before */
@@ -359,32 +324,62 @@ section { padding-block: 80px; }
   gap: 12px;
   margin-bottom: 16px;
   font-size: 16px;
-  color: #565973;
   line-height: 1.6;
 }
 
+/* ---- App-features högerkolumn: lista + knapp ---- */
+
+/* Listan: två kolumner, inga extra indrag */
 .checklist-right {
   list-style: none;
-  margin: 20px 0;
-  padding: 0;
+  padding: 0;                  /* ingen vänsterpadding */
+  margin: 16px 0 0;            /* bara lite toppmarginal */
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px 40px;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  column-gap: 40px;
+  row-gap: 24px;
 }
 
 .checklist-right li {
   display: flex;
+  flex-direction: column;      /* ikon ovanför text */
   align-items: flex-start;
-  gap: 12px;
-  font-size: 14px;
-  color: #565973;
-  line-height: 1.6;
+  gap: 10px;
+  margin: 0;                   /* ← TA BORT din margin: 20px 20px */
+  max-width: none;             /* ← TA BORT max-width: 243px */
+  max-height: none;            /* ← TA BORT max-height: 78px */
 }
+
+.checklist-right li > img {
+  display: block;
+  width: 60px;
+  height: 60px;
+}
+
+/* App-features: gör vänster knapp smal (inte 100% bredd) */
+.feature-text .btn {
+  display: inline-flex;   /* inte block */
+  width: auto;
+  max-width: none;
+  justify-self: start;    /* om föräldern blir grid någon gång */
+  align-self: start;
+  margin-top: 12px;
+}
+
+/* Knappen: naturlig bredd, egen rad under listan */
+.feature-text2 .btn {
+  display: inline-block;
+  width: auto;
+  margin-top: 12px;
+}
+
+
 
 
 /* ------------------ TESTIMONIALS ------------------ */
 .testimonials {
   background: #F3F6FF;
+  padding: 60px;
  
 }
 
@@ -405,9 +400,8 @@ section { padding-block: 80px; }
 }
 
 .testimonials-left h2 {
-  margin: 0;
-  color: #0B0F19;
-  font-size: 32px;
+  font-size: 40px;
+  font-weight: 800;
   line-height: 1.25;
 }
 
@@ -462,8 +456,7 @@ section { padding-block: 80px; }
 }
 
 .t-card p {
-  color: #565973;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
   margin: 0 0 12px;
 }
@@ -497,12 +490,9 @@ section { padding-block: 80px; }
 .faqs {
   background: #fff;
   padding: 80px 0;
+  margin-bottom: 40px;
 }
 
-.faqs .container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
 
 .faqs-grid {
   display: grid;
@@ -513,14 +503,13 @@ section { padding-block: 80px; }
 
 .faqs-left h2 {
   margin: 0 0 12px 0;
-  color: #0B0F19;
-  font-size: 32px;
+  font-size: 40px;
+  font-weight: 800;
   line-height: 1.25;
 }
 
 .faqs-lead {
   margin: 0 0 24px 0;
-  color: #565973;
   font-size: 16px;
   line-height: 1.6;
 }
@@ -633,15 +622,10 @@ section { padding-block: 80px; }
 /* ------------------ NEWSLETTER ------------------ */
 /* Input och knapp ligger bredvid varandra i flex för enkel formulärlayout */
 .newsletter {
-  padding: 32px 0 60px;
   background: #fff;
 }
 
-.newsletter .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
+
 
 .newsletter-card {
   display: flex;
@@ -653,7 +637,8 @@ section { padding-block: 80px; }
   border-radius: 12px;
   background: #F3F6FF;
   box-shadow: 0 6px 16px rgba(17, 24, 39, 0.06);
-  max-width: 900px;
+  max-width: 1296px;
+  max-height: 222px;
   margin: 0 auto;
 }
 
@@ -664,15 +649,16 @@ section { padding-block: 80px; }
 }
 
 .nl-bell {
-  width: 36px;
-  height: 36px;
+  width: 78px;
+  height: 78px;
   display: block;
-  border-radius: 8px;
-}
+  margin: 10px}
 
-.nl-text strong {
-  font-size: 16px;
+.nl-text  {
+  font-size: 24px;
   line-height: 1.4;
+  font-weight: 800;
+  max-width: 416px;
   color: #0B0F19;
 }
 
@@ -703,11 +689,7 @@ section { padding-block: 80px; }
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
 }
 
-.nl-btn {
-  height: 36px;
-  padding: 0 14px;
-  line-height: 36px;
-}
+
 
 
 /* ------------------ FOOTER ------------------ */
