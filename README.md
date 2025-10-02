@@ -42,4 +42,4 @@ AI-stödet gjorde att jag kunde finslipa detaljer och samtidigt lära mig mer om
 
 # Live demo
 Projektet ligger uppe via GitHub Pages:  
-👉 [https://juliafaraj.github.io/silicon-projekt/](https://juliafaraj.github.io/silicon-projekt/)
+👉  https://juliafaraj.github.io/silicon-projekt/
